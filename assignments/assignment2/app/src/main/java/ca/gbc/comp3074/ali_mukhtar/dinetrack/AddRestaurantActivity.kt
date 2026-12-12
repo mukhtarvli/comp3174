@@ -1,20 +1,18 @@
 
 package ca.gbc.comp3074.ali_mukhtar.dinetrack
 
-import android.app.Activity
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.RatingBar
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
-import android.net.Uri
-import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
 
 class AddRestaurantActivity : AppCompatActivity() {
-
 
     private var selectedPhotoUri: Uri? = null
 
@@ -30,12 +28,10 @@ class AddRestaurantActivity : AppCompatActivity() {
             }
         }
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_add_restaurant)
-
 
         val btnSelectPhoto =
             findViewById<Button>(R.id.btnSelectPhoto)
@@ -44,24 +40,21 @@ class AddRestaurantActivity : AppCompatActivity() {
             photoPickerLauncher.launch("image/*")
         }
 
-
         val etName = findViewById<EditText>(R.id.etRestaurantName)
         val etAddress = findViewById<EditText>(R.id.etAddress)
         val etPhone = findViewById<EditText>(R.id.etPhone)
         val etCuisine = findViewById<EditText>(R.id.etCuisine)
         val etTags = findViewById<EditText>(R.id.etTags)
         val etDescription = findViewById<EditText>(R.id.etDescription)
+
         val ratingBar = findViewById<RatingBar>(R.id.ratingRestaurant)
         val btnSave = findViewById<Button>(R.id.btnSaveRestaurant)
-
-
         val btnCancel = findViewById<Button>(R.id.btnCancel)
 
         btnCancel.setOnClickListener {
             setResult(RESULT_CANCELED)
             finish()
         }
-
 
         btnSave.setOnClickListener {
 
@@ -73,15 +66,9 @@ class AddRestaurantActivity : AppCompatActivity() {
             val description = etDescription.text.toString().trim()
             val rating = ratingBar.rating
 
-            if (name.isEmpty() || address.isEmpty()) {
-                Toast.makeText(
-                    this,
-                    "Please enter a restaurant name and address",
-                    Toast.LENGTH_SHORT
-                ).show()
+            if (!validateRequiredFields(name, address)) {
                 return@setOnClickListener
             }
-
 
             val resultIntent = Intent().apply {
                 putExtra("restaurant_name", name)
@@ -92,12 +79,10 @@ class AddRestaurantActivity : AppCompatActivity() {
                 putExtra("restaurant_description", description)
                 putExtra("restaurant_rating", rating)
 
-                // Pass the selected restaurant photo to MainActivity
                 putExtra("restaurant_photo", selectedPhotoUri?.toString())
             }
 
-
-            setResult(Activity.RESULT_OK, resultIntent)
+            setResult(RESULT_OK, resultIntent)
 
             Toast.makeText(
                 this,
@@ -108,5 +93,22 @@ class AddRestaurantActivity : AppCompatActivity() {
             finish()
         }
     }
-}
 
+    private fun validateRequiredFields(
+        name: String,
+        address: String
+    ): Boolean {
+
+        if (name.isEmpty() || address.isEmpty()) {
+            Toast.makeText(
+                this,
+                "Please enter a restaurant name and address",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return false
+        }
+
+        return true
+    }
+}
