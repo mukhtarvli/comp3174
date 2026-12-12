@@ -4,7 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFFFFF"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:scrollbars="vertical"
+    android:descendantFocusability="beforeDescendants"
+    android:focusableInTouchMode="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,7 +21,8 @@
             android:text="DineTrack"
             android:textColor="#2563EB"
             android:textSize="28sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:importantForAccessibility="yes" />
 
         <TextView
             android:layout_width="match_parent"
@@ -27,8 +31,8 @@
             android:textColor="#222222"
             android:textSize="24sp"
             android:textStyle="bold"
-            android:layout_marginTop="20dp" />
-
+            android:layout_marginTop="20dp"
+            android:accessibilityHeading="true" />
 
         <ImageView
             android:id="@+id/imgRestaurant"
@@ -44,50 +48,62 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
+            android:minHeight="48dp"
             android:text="+ Select Restaurant Photo"
             android:textColor="#2563EB"
             android:backgroundTint="#E8F0FE" />
-
 
         <EditText
             android:id="@+id/etRestaurantName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
+            android:minHeight="48dp"
             android:hint="Restaurant Name"
-            android:inputType="textCapWords" />
+            android:inputType="textCapWords"
+            android:imeOptions="actionNext"
+            android:autofillHints="organization" />
 
         <EditText
             android:id="@+id/etAddress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
+            android:minHeight="48dp"
             android:hint="Restaurant Address"
-            android:inputType="textPostalAddress" />
+            android:inputType="textPostalAddress"
+            android:imeOptions="actionNext" />
 
         <EditText
             android:id="@+id/etPhone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
+            android:minHeight="48dp"
             android:hint="Phone Number"
-            android:inputType="phone" />
+            android:inputType="phone"
+            android:imeOptions="actionNext"
+            android:autofillHints="phone" />
 
         <EditText
             android:id="@+id/etCuisine"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
+            android:minHeight="48dp"
             android:hint="Cuisine Type"
-            android:inputType="textCapWords" />
+            android:inputType="textCapWords"
+            android:imeOptions="actionNext" />
 
         <EditText
             android:id="@+id/etTags"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
+            android:minHeight="48dp"
             android:hint="Tags (e.g. Italian, Family)"
-            android:inputType="text" />
+            android:inputType="text"
+            android:imeOptions="actionNext" />
 
         <TextView
             android:layout_width="match_parent"
@@ -97,7 +113,6 @@
             android:textColor="#222222"
             android:textSize="17sp"
             android:textStyle="bold" />
-
 
         <RatingBar
             android:id="@+id/ratingRestaurant"
@@ -109,7 +124,6 @@
             android:isIndicator="false"
             android:layout_marginTop="10dp" />
 
-
         <EditText
             android:id="@+id/etDescription"
             android:layout_width="match_parent"
@@ -119,13 +133,16 @@
             android:gravity="top"
             android:padding="12dp"
             android:background="#F2F2F2"
-            android:inputType="textMultiLine" />
+            android:inputType="textMultiLine|textCapSentences"
+            android:imeOptions="actionDone"
+            android:accessibilityLiveRegion="none" />
 
         <Button
             android:id="@+id/btnSaveRestaurant"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="25dp"
+            android:minHeight="48dp"
             android:text="Save Restaurant"
             android:backgroundTint="#2563EB" />
 
@@ -136,8 +153,8 @@
             android:text="Cancel / Back to Home"
             android:textColor="#2563EB"
             android:backgroundTint="#E8F0FE"
-            android:layout_marginTop="10dp" />
-
+            android:layout_marginTop="10dp"
+            android:minHeight="48dp" />
 
     </LinearLayout>
 </ScrollView>

@@ -1,3 +1,4 @@
+
 package ca.gbc.comp3074.ali_mukhtar.dinetrack
 
 import android.content.Intent
@@ -30,7 +31,6 @@ class MainActivity : AppCompatActivity() {
 
     private val restaurants = mutableListOf<Restaurant>()
 
-
     private var selectedRestaurant: Restaurant? = null
 
     private val detailsLauncher =
@@ -40,8 +40,9 @@ class MainActivity : AppCompatActivity() {
 
             if (result.resultCode == RESULT_OK) {
                 val shouldDelete =
-                    result.data?.getBooleanExtra("delete_restaurant", false)
-                        ?: false
+                    result.data?.getBooleanExtra(
+                        "delete_restaurant", false
+                    ) ?: false
 
                 if (shouldDelete) {
                     selectedRestaurant?.let { restaurant ->
@@ -63,7 +64,6 @@ class MainActivity : AppCompatActivity() {
             selectedRestaurant = null
         }
 
-
     private val addRestaurantLauncher =
         registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
@@ -79,8 +79,10 @@ class MainActivity : AppCompatActivity() {
                 val tags = data?.getStringExtra("restaurant_tags") ?: ""
                 val description =
                     data?.getStringExtra("restaurant_description") ?: ""
+
                 val rating =
                     data?.getFloatExtra("restaurant_rating", 0f) ?: 0f
+
                 val photoUri =
                     data?.getStringExtra("restaurant_photo")
 
@@ -113,6 +115,7 @@ class MainActivity : AppCompatActivity() {
 
         val btnAddRestaurant =
             findViewById<Button>(R.id.btnAddRestaurant)
+
         val btnAbout =
             findViewById<Button>(R.id.btnAbout)
 
@@ -157,10 +160,8 @@ class MainActivity : AppCompatActivity() {
     private fun displayRestaurants(query: String) {
         restaurantList.removeAllViews()
 
-        val filteredRestaurants = restaurants.filter {
-            it.name.contains(query, ignoreCase = true) ||
-                    it.cuisine.contains(query, ignoreCase = true) ||
-                    it.tags.contains(query, ignoreCase = true)
+        val filteredRestaurants = restaurants.filter { restaurant ->
+            matchesSearch(restaurant, query)
         }
 
         if (filteredRestaurants.isEmpty()) {
@@ -180,6 +181,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         filteredRestaurants.forEach { restaurant ->
+
             val restaurantText = TextView(this).apply {
                 text = """
                     ${restaurant.name}
@@ -189,9 +191,11 @@ class MainActivity : AppCompatActivity() {
                 """.trimIndent()
 
                 textSize = 17f
+
                 setTextColor(
                     android.graphics.Color.parseColor("#222222")
                 )
+
                 setPadding(20, 24, 20, 24)
 
                 setOnClickListener {
@@ -203,6 +207,14 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun matchesSearch(
+        restaurant: Restaurant,
+        query: String
+    ): Boolean {
+        return restaurant.name.contains(query, ignoreCase = true) ||
+                restaurant.cuisine.contains(query, ignoreCase = true) ||
+                restaurant.tags.contains(query, ignoreCase = true)
+    }
 
     private fun openRestaurantDetails(restaurant: Restaurant) {
 
@@ -224,6 +236,4 @@ class MainActivity : AppCompatActivity() {
 
         detailsLauncher.launch(intent)
     }
-
 }
-
